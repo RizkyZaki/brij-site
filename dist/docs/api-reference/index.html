@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Full reference for Brij.init, Brij.open, Brij.close, Brij.destroy, and createBrij."><title>API Reference - brij.js</title><link rel="icon" type="image/png" href="/brij.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/_slug_.B5azCEtg.css"></head> <body>  <nav class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-sm"> <div class="max-w-7xl mx-auto px-5 py-1 flex items-center justify-between gap-6"> <a href="/" class="flex items-center shrink-0"> <img src="/brij.png" width="90" height="90" alt="brij.js" class="rounded-2xl"> </a> <div class="flex items-center gap-1 text-[15px]"> <a href="/docs" class="px-3 py-2 rounded-lg transition-colors bg-zinc-800 text-zinc-100 font-medium">
+Docs
+</a> <a href="/demo" class="px-3 py-2 rounded-lg transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60">
+Demo
+</a> <a href="https://github.com/your-org/brij" target="_blank" rel="noopener" class="ml-2 px-3 py-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 transition-colors flex items-center gap-1.5"> <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path> </svg>
+GitHub
+</a> </div> </div> </nav> <div class="max-w-7xl mx-auto px-5 flex gap-12 py-14 min-h-[calc(100vh-64px)]"> <aside class="w-56 shrink-0"> <nav class="sticky top-20 flex flex-col gap-6"> <div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> Getting Started </div> <ul class="space-y-0.5"> <li> <a href="/docs" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Overview </a> </li><li> <a href="/docs/installation" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Installation </a> </li><li> <a href="/docs/quick-start" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Quick Start </a> </li> </ul> </div><div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> API Reference </div> <ul class="space-y-0.5"> <li> <a href="/docs/api-reference" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Brij.init() </a> </li><li> <a href="/docs/api-reference#open" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Brij.open() </a> </li><li> <a href="/docs/api-reference#close" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Brij.close() </a> </li><li> <a href="/docs/api-reference#createbrij" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> createBrij() </a> </li> </ul> </div><div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> Schema </div> <ul class="space-y-0.5"> <li> <a href="/docs/schema" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Schema Spec </a> </li><li> <a href="/docs/schema#field-types" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Field Types </a> </li><li> <a href="/docs/schema#validation" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Validation </a> </li> </ul> </div><div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> Guides </div> <ul class="space-y-0.5"> <li> <a href="/docs/modes" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Panel vs Modal </a> </li><li> <a href="/docs/examples" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Examples </a> </li> </ul> </div> </nav> </aside> <main class="flex-1 min-w-0"> <article class="prose max-w-2xl">  <h1 id="api-reference">API Reference</h1>
+<h2 id="brijinitoptions">Brij.init(options)</h2>
+<p>Initializes the singleton with your host and API key. Must be called before <code>open()</code>.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#E1E4E8">Brij.</span><span style="color:#B392F0">init</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">  host: </span><span style="color:#9ECBFF">&#39;https://app.yourco.com&#39;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  apiKey: </span><span style="color:#9ECBFF">&#39;pk_live_abc123&#39;</span></span>
+<span class="line"><span style="color:#E1E4E8">})</span></span></code></pre>
+<p><strong>Options</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Property</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>host</code></td><td><code>string</code></td><td>Yes</td><td>Base URL of your backend. Trailing slashes are stripped.</td></tr><tr><td><code>apiKey</code></td><td><code>string</code></td><td>Yes</td><td>Passed as <code>X-Brij-API-Key</code> header on every request.</td></tr><tr><td><code>fetch</code></td><td><code>typeof fetch</code></td><td>No</td><td>Custom fetch implementation. Useful for testing or non-browser environments.</td></tr></tbody></table>
+<p><code>init()</code> is synchronous and makes no network calls. Calling it again replaces the current config.</p>
+<h2 id="open">Brij.open(slug, options?)</h2>
+<p>Fetches the schema for <code>slug</code> and renders the form. Returns a <code>Promise&lt;void&gt;</code> that resolves once the form is mounted (not after submission).</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">await</span><span style="color:#E1E4E8"> Brij.</span><span style="color:#B392F0">open</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">&#39;contact&#39;</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">  mode: </span><span style="color:#9ECBFF">&#39;panel&#39;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  onSuccess</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">data</span><span style="color:#E1E4E8">) { </span><span style="color:#6A737D">/* ... */</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#B392F0">  onError</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">err</span><span style="color:#E1E4E8">)    { </span><span style="color:#6A737D">/* ... */</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#B392F0">  onClose</span><span style="color:#E1E4E8">()       { </span><span style="color:#6A737D">/* ... */</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">})</span></span></code></pre>
+<p><strong>Parameters</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>slug</code></td><td><code>string</code></td><td>Yes</td><td>Identifies the form on your host. Maps to <code>/brij/schema/:slug</code> and <code>/brij/submit/:slug</code>.</td></tr><tr><td><code>options</code></td><td><code>BrijOpenOptions</code></td><td>No</td><td>Display and callback options (see below).</td></tr></tbody></table>
+<p><strong>BrijOpenOptions</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Property</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>&#39;panel&#39; or &#39;modal&#39;</code></td><td><code>&#39;panel&#39;</code></td><td>How the form is displayed. <code>panel</code> slides in from the right, <code>modal</code> centers on screen.</td></tr><tr><td><code>onSuccess</code></td><td><code>(data: unknown) =&gt; void</code></td><td>-</td><td>Called after a successful submission with the response body. May return a Promise.</td></tr><tr><td><code>onError</code></td><td><code>(error: Error) =&gt; void</code></td><td>-</td><td>Called when a network or validation error occurs. May return a Promise.</td></tr><tr><td><code>onClose</code></td><td><code>() =&gt; void</code></td><td>-</td><td>Called when the user closes the form without submitting. May return a Promise.</td></tr></tbody></table>
+<p>Calling <code>open()</code> while a form is already open silently closes the current one first.</p>
+<p><strong>Throws</strong> <code>BrijError</code> if <code>init()</code> has not been called, or if the schema request fails.</p>
+<h2 id="close">Brij.close()</h2>
+<p>Closes the currently open form and fires the <code>onClose</code> callback.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#E1E4E8">Brij.</span><span style="color:#B392F0">close</span><span style="color:#E1E4E8">()</span></span></code></pre>
+<p>Safe to call when no form is open - it is a no-op.</p>
+<h2 id="destroy">Brij.destroy()</h2>
+<p>Closes the form and removes all DOM nodes and injected styles created by brij.js.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#E1E4E8">Brij.</span><span style="color:#B392F0">destroy</span><span style="color:#E1E4E8">()</span></span></code></pre>
+<p>Use this for cleanup in single-page apps when unmounting the host component that owns the brij instance.</p>
+<h2 id="createbrij">createBrij(options?)</h2>
+<p>Factory that returns a new <code>BrijClient</code> instance. Use when you need multiple independent instances on the same page, or when you want a non-singleton lifecycle.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { createBrij } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> &#39;brij&#39;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> brij</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createBrij</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">  host: </span><span style="color:#9ECBFF">&#39;https://app.yourco.com&#39;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  apiKey: </span><span style="color:#9ECBFF">&#39;pk_live_abc123&#39;</span></span>
+<span class="line"><span style="color:#E1E4E8">})</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">await</span><span style="color:#E1E4E8"> brij.</span><span style="color:#B392F0">open</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">&#39;contact&#39;</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>The returned instance has the same <code>init</code>, <code>open</code>, <code>close</code>, and <code>destroy</code> methods as the singleton <code>Brij</code>.</p>
+<h2 id="error-codes">Error codes</h2>
+<p><code>BrijError</code> extends <code>Error</code> with a <code>code</code> property.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Code</th><th>When it’s thrown</th></tr></thead><tbody><tr><td><code>BRIJ_NOT_INITIALIZED</code></td><td><code>open()</code> called before <code>init()</code>, or called outside a browser.</td></tr><tr><td><code>BRIJ_FETCH_FAILED</code></td><td>Schema request returned a non-2xx status.</td></tr><tr><td><code>BRIJ_INVALID_SCHEMA</code></td><td>Schema response is missing <code>steps</code> or steps array is empty.</td></tr><tr><td><code>BRIJ_SUBMIT_FAILED</code></td><td>Submit request returned non-2xx, or response body has <code>success: false</code>.</td></tr><tr><td><code>BRIJ_NO_ACTIVE_SESSION</code></td><td>Internal - no session when one was expected.</td></tr></tbody></table>  </article> </main> </div> <footer class="border-t border-zinc-800 mt-20"> <div class="max-w-7xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[14px] text-zinc-500"> <span>brij.js - MIT License</span> <div class="flex gap-5"> <a href="/docs" class="hover:text-zinc-200 transition-colors">Docs</a> <a href="/demo" class="hover:text-zinc-200 transition-colors">Demo</a> <a href="https://github.com/your-org/brij" target="_blank" rel="noopener" class="hover:text-zinc-200 transition-colors">GitHub</a> </div> </div> </footer>  </body></html>

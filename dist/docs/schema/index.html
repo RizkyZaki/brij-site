@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Full reference for BrijSchema, BrijStepSchema, BrijFieldSchema, and field types."><title>Schema Spec - brij.js</title><link rel="icon" type="image/png" href="/brij.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/_slug_.B5azCEtg.css"></head> <body>  <nav class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-sm"> <div class="max-w-7xl mx-auto px-5 py-1 flex items-center justify-between gap-6"> <a href="/" class="flex items-center shrink-0"> <img src="/brij.png" width="90" height="90" alt="brij.js" class="rounded-2xl"> </a> <div class="flex items-center gap-1 text-[15px]"> <a href="/docs" class="px-3 py-2 rounded-lg transition-colors bg-zinc-800 text-zinc-100 font-medium">
+Docs
+</a> <a href="/demo" class="px-3 py-2 rounded-lg transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60">
+Demo
+</a> <a href="https://github.com/your-org/brij" target="_blank" rel="noopener" class="ml-2 px-3 py-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 transition-colors flex items-center gap-1.5"> <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path> </svg>
+GitHub
+</a> </div> </div> </nav> <div class="max-w-7xl mx-auto px-5 flex gap-12 py-14 min-h-[calc(100vh-64px)]"> <aside class="w-56 shrink-0"> <nav class="sticky top-20 flex flex-col gap-6"> <div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> Getting Started </div> <ul class="space-y-0.5"> <li> <a href="/docs" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Overview </a> </li><li> <a href="/docs/installation" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Installation </a> </li><li> <a href="/docs/quick-start" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Quick Start </a> </li> </ul> </div><div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> API Reference </div> <ul class="space-y-0.5"> <li> <a href="/docs/api-reference" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Brij.init() </a> </li><li> <a href="/docs/api-reference#open" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Brij.open() </a> </li><li> <a href="/docs/api-reference#close" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Brij.close() </a> </li><li> <a href="/docs/api-reference#createbrij" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> createBrij() </a> </li> </ul> </div><div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> Schema </div> <ul class="space-y-0.5"> <li> <a href="/docs/schema" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Schema Spec </a> </li><li> <a href="/docs/schema#field-types" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Field Types </a> </li><li> <a href="/docs/schema#validation" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Validation </a> </li> </ul> </div><div> <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3"> Guides </div> <ul class="space-y-0.5"> <li> <a href="/docs/modes" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Panel vs Modal </a> </li><li> <a href="/docs/examples" class="block px-3 py-1.5 rounded-lg text-[15px] transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"> Examples </a> </li> </ul> </div> </nav> </aside> <main class="flex-1 min-w-0"> <article class="prose max-w-2xl">  <h1 id="schema-spec">Schema Spec</h1>
+<p>A brij form is defined entirely by a JSON schema your server returns at <code>GET /brij/schema/:slug</code>. brij.js fetches this at <code>open()</code> time - no build step, no client-side config.</p>
+<h2 id="brijschema">BrijSchema</h2>
+<p>The top-level schema object.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">interface</span><span style="color:#B392F0"> BrijSchema</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  title</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  description</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  submitLabel</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  steps</span><span style="color:#F97583">:</span><span style="color:#B392F0"> BrijStepSchema</span><span style="color:#E1E4E8">[]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Displayed in the form header. Defaults to <code>&#39;Complete the form&#39;</code>.</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Subtitle below the title.</td></tr><tr><td><code>submitLabel</code></td><td><code>string</code></td><td>Text on the submit button. Defaults to <code>&#39;Submit&#39;</code>.</td></tr><tr><td><code>steps</code></td><td><code>BrijStepSchema[]</code></td><td>One or more steps. Required - must have at least one.</td></tr></tbody></table>
+<h2 id="brijstepschema">BrijStepSchema</h2>
+<p>Each element in <code>steps</code>.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">interface</span><span style="color:#B392F0"> BrijStepSchema</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  id</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  title</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  description</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  fields</span><span style="color:#F97583">:</span><span style="color:#B392F0"> BrijFieldSchema</span><span style="color:#E1E4E8">[]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>Optional identifier for the step. Not displayed.</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>Displayed as the step heading. Defaults to <code>&#39;Step N&#39;</code>.</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Displayed below the step heading.</td></tr><tr><td><code>fields</code></td><td><code>BrijFieldSchema[]</code></td><td>Fields rendered in this step.</td></tr></tbody></table>
+<h2 id="brijfieldschema">BrijFieldSchema</h2>
+<p>Defines a single input field.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">interface</span><span style="color:#B392F0"> BrijFieldSchema</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  name</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  label</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  type</span><span style="color:#F97583">:</span><span style="color:#B392F0"> BrijFieldType</span></span>
+<span class="line"><span style="color:#FFAB70">  placeholder</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  description</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  options</span><span style="color:#F97583">?:</span><span style="color:#B392F0"> BrijFieldOption</span><span style="color:#E1E4E8">[]</span></span>
+<span class="line"><span style="color:#FFAB70">  validation</span><span style="color:#F97583">?:</span><span style="color:#B392F0"> BrijFieldValidation</span></span>
+<span class="line"><span style="color:#FFAB70">  defaultValue</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> boolean</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> string</span><span style="color:#E1E4E8">[]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>HTML <code>name</code> attribute. Must be unique within the schema. Submitted as the form field key.</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Displayed above the input.</td></tr><tr><td><code>type</code></td><td><code>BrijFieldType</code></td><td>Input type - see Field Types below.</td></tr><tr><td><code>placeholder</code></td><td><code>string</code></td><td>Input placeholder text. For <code>select</code>, becomes the empty option label.</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Help text rendered below the input.</td></tr><tr><td><code>options</code></td><td><code>BrijFieldOption[]</code></td><td>Required for <code>select</code>, <code>radio</code>, and multi-<code>checkbox</code> fields.</td></tr><tr><td><code>validation</code></td><td><code>BrijFieldValidation</code></td><td>Client-side validation rules - see Validation below.</td></tr><tr><td><code>defaultValue</code></td><td><code>string or boolean or string[]</code></td><td>Pre-filled value when the form opens. Use an array for multi-checkbox defaults.</td></tr></tbody></table>
+<h2 id="field-types">Field Types</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Type</th><th>Renders as</th><th>Notes</th></tr></thead><tbody><tr><td><code>text</code></td><td>text input</td><td>General text input.</td></tr><tr><td><code>email</code></td><td>email input</td><td>Browser email validation built in.</td></tr><tr><td><code>textarea</code></td><td>textarea</td><td>Multi-line text. Min-height 120px, resizable vertically.</td></tr><tr><td><code>select</code></td><td>dropdown</td><td>Requires <code>options</code>.</td></tr><tr><td><code>radio</code></td><td>radio group</td><td>Single choice. Requires <code>options</code>.</td></tr><tr><td><code>checkbox</code></td><td>checkbox or checkbox group</td><td>With <code>options</code>: multi-select group. Without: single boolean checkbox.</td></tr></tbody></table>
+<p><strong>Example - radio group:</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;plan&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Plan&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;radio&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;options&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Starter&quot;</span><span style="color:#E1E4E8">,    </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;starter&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Pro&quot;</span><span style="color:#E1E4E8">,        </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;pro&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Enterprise&quot;</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;enterprise&quot;</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="validation">Validation</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">interface</span><span style="color:#B392F0"> BrijFieldValidation</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  required</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> boolean</span></span>
+<span class="line"><span style="color:#FFAB70">  minLength</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#FFAB70">  maxLength</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#FFAB70">  pattern</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  min</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#FFAB70">  max</span><span style="color:#F97583">?:</span><span style="color:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>Validation runs client-side when the user clicks Next or Submit. If any field fails, an error message is shown and the step does not advance.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Rule</th><th>Applies to</th><th>Description</th></tr></thead><tbody><tr><td><code>required</code></td><td>all</td><td>Field must have a non-empty value.</td></tr><tr><td><code>minLength</code></td><td><code>text</code>, <code>email</code>, <code>textarea</code></td><td>Minimum character count.</td></tr><tr><td><code>maxLength</code></td><td><code>text</code>, <code>email</code>, <code>textarea</code></td><td>Maximum character count.</td></tr><tr><td><code>pattern</code></td><td><code>text</code>, <code>email</code>, <code>textarea</code></td><td>JavaScript regex string. Matched with <code>new RegExp(pattern)</code>.</td></tr><tr><td><code>min</code></td><td><code>text</code>, <code>email</code></td><td>Numeric minimum (value cast to number).</td></tr><tr><td><code>max</code></td><td><code>text</code>, <code>email</code></td><td>Numeric maximum.</td></tr></tbody></table>
+<h2 id="brijfieldoption">BrijFieldOption</h2>
+<p>Used by <code>select</code>, <code>radio</code>, and multi-<code>checkbox</code> fields.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">interface</span><span style="color:#B392F0"> BrijFieldOption</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  label</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#FFAB70">  value</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><code>value</code> is what gets submitted. <code>label</code> is what the user sees.</p>
+<h2 id="full-example">Full example</h2>
+<p>A two-step form with a variety of field types:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;title&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Team Signup&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;description&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Tell us a bit about your team.&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;submitLabel&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Create account&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;steps&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;title&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;About you&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;fields&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;name&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Full name&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;text&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;validation&quot;</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">&quot;required&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;email&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Work email&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;email&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;validation&quot;</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">&quot;required&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">      ]</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;title&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Your team&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;fields&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;team_size&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Team size&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;radio&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;options&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Just me&quot;</span><span style="color:#E1E4E8">,  </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;1&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;2-10&quot;</span><span style="color:#E1E4E8">,     </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;2-10&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;11-50&quot;</span><span style="color:#E1E4E8">,    </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;11-50&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;50+&quot;</span><span style="color:#E1E4E8">,      </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;50+&quot;</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">          ],</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;validation&quot;</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">&quot;required&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;use_cases&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;What will you use brij for?&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;checkbox&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;options&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Lead capture&quot;</span><span style="color:#E1E4E8">,   </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;leads&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Onboarding&quot;</span><span style="color:#E1E4E8">,     </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;onboarding&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">&quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Support intake&quot;</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">&quot;value&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;support&quot;</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">          ]</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;notes&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;label&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Anything else?&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;textarea&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;placeholder&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Optional&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">      ]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>  </article> </main> </div> <footer class="border-t border-zinc-800 mt-20"> <div class="max-w-7xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[14px] text-zinc-500"> <span>brij.js - MIT License</span> <div class="flex gap-5"> <a href="/docs" class="hover:text-zinc-200 transition-colors">Docs</a> <a href="/demo" class="hover:text-zinc-200 transition-colors">Demo</a> <a href="https://github.com/your-org/brij" target="_blank" rel="noopener" class="hover:text-zinc-200 transition-colors">GitHub</a> </div> </div> </footer>  </body></html>
