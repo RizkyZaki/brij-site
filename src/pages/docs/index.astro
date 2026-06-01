@@ -1,0 +1,33 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Documentation" description="brij.js documentation - installation, API reference, schema spec, and examples.">
+  <h1>Documentation</h1>
+  <p>brij.js is a schema-driven library for embedding business flows into external websites without iframes or redirects.</p>
+
+  <h2>In this section</h2>
+  <ul>
+    <li><a href="/docs/installation">Installation</a> - npm, CDN, TypeScript setup</li>
+    <li><a href="/docs/quick-start">Quick Start</a> - Working form in 10 lines</li>
+    <li><a href="/docs/api-reference">API Reference</a> - <code>init</code>, <code>open</code>, <code>close</code>, <code>destroy</code>, <code>createBrij</code></li>
+    <li><a href="/docs/schema">Schema Spec</a> - Full field and validation reference</li>
+    <li><a href="/docs/modes">Panel vs Modal</a> - Display mode options</li>
+    <li><a href="/docs/examples">Examples</a> - React, Vue, Next.js, vanilla JS</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <p>
+    Your server defines form schemas as JSON. brij.js fetches the schema at runtime, renders the form
+    directly into the host page DOM, and POSTs submissions back to your server. No iframe, no redirect,
+    no client-side schema bundling.
+  </p>
+
+  <h2>Server requirements</h2>
+  <p>Your host server needs two endpoints per form slug:</p>
+  <ul>
+    <li><strong>GET</strong> <code>/brij/schema/:slug</code> - returns a <a href="/docs/schema">BrijSchema</a> JSON object</li>
+    <li><strong>POST</strong> <code>/brij/submit/:slug</code> - receives <code>multipart/form-data</code>, returns <code>&#123; "success": true &#125;</code></li>
+  </ul>
+  <p>Both requests carry the header <code>X-Brij-API-Key: &lt;your-key&gt;</code>. Validate it on your server.</p>
+</DocsLayout>

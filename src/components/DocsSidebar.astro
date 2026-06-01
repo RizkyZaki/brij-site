@@ -1,0 +1,72 @@
+---
+const pathname = Astro.url.pathname;
+
+const sections = [
+  {
+    title: 'Getting Started',
+    links: [
+      { label: 'Overview', href: '/docs' },
+      { label: 'Installation', href: '/docs/installation' },
+      { label: 'Quick Start', href: '/docs/quick-start' },
+    ]
+  },
+  {
+    title: 'API Reference',
+    links: [
+      { label: 'Brij.init()', href: '/docs/api-reference' },
+      { label: 'Brij.open()', href: '/docs/api-reference#open' },
+      { label: 'Brij.close()', href: '/docs/api-reference#close' },
+      { label: 'createBrij()', href: '/docs/api-reference#createbrij' },
+    ]
+  },
+  {
+    title: 'Schema',
+    links: [
+      { label: 'Schema Spec', href: '/docs/schema' },
+      { label: 'Field Types', href: '/docs/schema#field-types' },
+      { label: 'Validation', href: '/docs/schema#validation' },
+    ]
+  },
+  {
+    title: 'Guides',
+    links: [
+      { label: 'Panel vs Modal', href: '/docs/modes' },
+      { label: 'Examples', href: '/docs/examples' },
+    ]
+  }
+];
+
+const isActive = (href: string) => {
+  if (href === '/docs') return pathname === '/docs';
+  return pathname === href || pathname.startsWith(href + '#') || (href.includes('#') && pathname === href.split('#')[0]);
+};
+---
+
+<aside class="w-56 shrink-0">
+  <nav class="sticky top-20 flex flex-col gap-6">
+    {sections.map(section => (
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-3">
+          {section.title}
+        </div>
+        <ul class="space-y-0.5">
+          {section.links.map(link => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'block px-3 py-1.5 rounded-lg text-[15px] transition-colors',
+                  isActive(link.href)
+                    ? 'bg-zinc-800 text-zinc-100 font-medium'
+                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60'
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+</aside>

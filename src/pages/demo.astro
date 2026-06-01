@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Demo" description="Try brij.js live - open a form as a panel or modal, powered by a mock backend.">
+  <Nav />
+
+  <main class="max-w-4xl mx-auto px-5 py-16">
+    <div class="mb-12">
+      <h1 class="text-3xl font-bold text-zinc-50 mb-3">Interactive Demo</h1>
+      <p class="text-zinc-400 text-[15px] leading-relaxed max-w-xl">
+        This page runs brij.js with a built-in mock backend - no server needed.
+        Pick a form, choose a display mode, and click to open it.
+      </p>
+    </div>
+
+    <!-- Demo controls -->
+    <div class="grid sm:grid-cols-2 gap-5 mb-10">
+      <!-- Form picker -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <h2 class="font-semibold text-zinc-200 text-[14px] mb-4">Choose a form</h2>
+        <div id="form-picker" class="grid gap-2">
+          {[
+            { slug: 'contact',  label: 'Contact Us',     desc: '1 step · 3 fields' },
+            { slug: 'signup',   label: 'Team Signup',    desc: '2 steps · 5 fields' },
+            { slug: 'feedback', label: 'Feedback',       desc: '1 step · radio + textarea' },
+          ].map((f, i) => (
+            <button
+              data-slug={f.slug}
+              class:list={[
+                'form-choice w-full text-left px-4 py-3 rounded-xl border text-[14px] transition-colors',
+                i === 0
+                  ? 'border-brand-500 bg-brand-500/10 text-zinc-100'
+                  : 'border-zinc-700 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+              ]}
+            >
+              <span class="font-medium block">{f.label}</span>
+              <span class="text-zinc-600 text-[12px]">{f.desc}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Mode + open -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col">
+        <h2 class="font-semibold text-zinc-200 text-[14px] mb-4">Display mode</h2>
+        <div id="mode-picker" class="flex gap-2 mb-auto">
+          {(['panel', 'modal'] as const).map((m, i) => (
+            <button
+              data-mode={m}
+              class:list={[
+                'mode-choice flex-1 py-2.5 rounded-xl border text-[14px] font-medium transition-colors capitalize',
+                i === 0
+                  ? 'border-brand-500 bg-brand-500/10 text-brand-400'
+                  : 'border-zinc-700 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+              ]}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+
+        <button
+          id="open-btn"
+          class="mt-6 w-full bg-zinc-100 hover:bg-white text-zinc-900 font-medium text-[15px] py-3 rounded-full transition-colors flex items-center justify-center gap-2"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Open form
+        </button>
+      </div>
+    </div>
+
+    <!-- Result log -->
+    <div id="result-log" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5 text-[13px] font-mono text-zinc-300 leading-6">
+      <div class="text-zinc-600 mb-1">// result</div>
+      <pre id="result-output"></pre>
+    </div>
+
+    <!-- How it works -->
+    <div class="mt-14 border-t border-zinc-800 pt-10">
+      <h2 class="font-semibold text-zinc-200 mb-4">How this demo works</h2>
+      <p class="text-zinc-500 text-[14px] leading-7 mb-4">
+        This page uses a custom <code class="bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded text-[12px] font-mono">fetch</code> passed
+        to <code class="bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded text-[12px] font-mono">Brij.init()</code> that intercepts
+        requests and returns mock schema/submit responses - no network calls, no backend.
+      </p>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 overflow-x-auto">
+        <pre class="text-[12px] leading-6 font-mono text-zinc-300"><code><span class="text-blue-400">import</span> <span class="text-zinc-100">&#123; Brij &#125;</span> <span class="text-blue-400">from</span> <span class="text-green-400">'brij'</span>
+
+<span class="text-zinc-100">Brij</span><span class="text-zinc-400">.init(&#123;</span>
+  <span class="text-yellow-300">host</span><span class="text-zinc-400">:</span>   <span class="text-green-400">'https://demo.brij.local'</span><span class="text-zinc-400">,</span>
+  <span class="text-yellow-300">apiKey</span><span class="text-zinc-400">:</span> <span class="text-green-400">'demo'</span><span class="text-zinc-400">,</span>
+  <span class="text-yellow-300">fetch</span><span class="text-zinc-400">:</span>  <span class="text-zinc-100">createMockFetch</span><span class="text-zinc-400">(DEMO_SCHEMAS)</span>
+<span class="text-zinc-400">&#125;)</span></code></pre>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+import { Brij } from 'brij';
+
+const DEMO_SCHEMAS: Record<string, object> = {
+  contact: {
+    title: 'Contact Us',
+    description: "We'll get back to you within 24 hours.",
+    submitLabel: 'Send message',
+    steps: [
+      {
+        fields: [
+          { name: 'name',    label: 'Name',    type: 'text',     validation: { required: true } },
+          { name: 'email',   label: 'Email',   type: 'email',    validation: { required: true } },
+          { name: 'message', label: 'Message', type: 'textarea', placeholder: 'How can we help?' }
+        ]
+      }
+    ]
+  },
+
+  signup: {
+    title: 'Team Signup',
+    description: 'Tell us a bit about your team.',
+    submitLabel: 'Create account',
+    steps: [
+      {
+        title: 'About you',
+        fields: [
+          { name: 'name',  label: 'Full name',  type: 'text',  validation: { required: true } },
+          { name: 'email', label: 'Work email', type: 'email', validation: { required: true } }
+        ]
+      },
+      {
+        title: 'Your team',
+        fields: [
+          {
+            name: 'team_size',
+            label: 'Team size',
+            type: 'radio',
+            validation: { required: true },
+            options: [
+              { label: 'Just me', value: '1' },
+              { label: '2-10',    value: '2-10' },
+              { label: '11-50',   value: '11-50' },
+              { label: '50+',     value: '50+' }
+            ]
+          },
+          {
+            name: 'use_cases',
+            label: 'What will you use brij for?',
+            type: 'checkbox',
+            options: [
+              { label: 'Lead capture',   value: 'leads' },
+              { label: 'Onboarding',     value: 'onboarding' },
+              { label: 'Support intake', value: 'support' }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  feedback: {
+    title: 'Share Feedback',
+    submitLabel: 'Send feedback',
+    steps: [
+      {
+        fields: [
+          {
+            name: 'rating',
+            label: 'Overall rating',
+            type: 'radio',
+            validation: { required: true },
+            options: [
+              { label: 'Excellent', value: '5' },
+              { label: 'Good',      value: '4' },
+              { label: 'Average',   value: '3' },
+              { label: 'Poor',      value: '2' }
+            ]
+          },
+          {
+            name: 'comments',
+            label: 'Comments',
+            type: 'textarea',
+            placeholder: "What's on your mind?"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+function createMockFetch(schemas: Record<string, object>): typeof fetch {
+  return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    await new Promise(r => setTimeout(r, 180));
+
+    const schemaMatch = url.match(/\/brij\/schema\/([^/?#]+)/);
+    if (schemaMatch) {
+      const slug = decodeURIComponent(schemaMatch[1]);
+      const schema = schemas[slug];
+      if (!schema) {
+        return new Response(JSON.stringify({ error: `No schema found for "${slug}"` }), {
+          status: 404, headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      return new Response(JSON.stringify(schema), {
+        status: 200, headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    const submitMatch = url.match(/\/brij\/submit\/([^/?#]+)/);
+    if (submitMatch) {
+      const slug = decodeURIComponent(submitMatch[1]);
+      const formData = init?.body instanceof FormData
+        ? Object.fromEntries(init.body.entries())
+        : {};
+      return new Response(JSON.stringify({ success: true, data: { slug, fields: formData } }), {
+        status: 200, headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    return new Response('Not found', { status: 404 });
+  };
+}
+
+Brij.init({
+  host: 'https://demo.brij.local',
+  apiKey: 'demo',
+  fetch: createMockFetch(DEMO_SCHEMAS)
+});
+
+let selectedSlug = 'contact';
+let selectedMode: 'panel' | 'modal' = 'panel';
+
+document.querySelectorAll<HTMLButtonElement>('.form-choice').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.form-choice').forEach(b => {
+      b.classList.remove('border-brand-500', 'bg-brand-500/10', 'text-zinc-100');
+      b.classList.add('border-zinc-700', 'bg-zinc-800/40', 'text-zinc-400');
+    });
+    btn.classList.remove('border-zinc-700', 'bg-zinc-800/40', 'text-zinc-400');
+    btn.classList.add('border-brand-500', 'bg-brand-500/10', 'text-zinc-100');
+    selectedSlug = btn.dataset.slug!;
+  });
+});
+
+document.querySelectorAll<HTMLButtonElement>('.mode-choice').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-choice').forEach(b => {
+      b.classList.remove('border-brand-500', 'bg-brand-500/10', 'text-brand-400');
+      b.classList.add('border-zinc-700', 'bg-zinc-800/40', 'text-zinc-400');
+    });
+    btn.classList.remove('border-zinc-700', 'bg-zinc-800/40', 'text-zinc-400');
+    btn.classList.add('border-brand-500', 'bg-brand-500/10', 'text-brand-400');
+    selectedMode = btn.dataset.mode as 'panel' | 'modal';
+  });
+});
+
+document.getElementById('open-btn')!.addEventListener('click', async () => {
+  const log = document.getElementById('result-log')!;
+  const output = document.getElementById('result-output')!;
+  log.classList.add('hidden');
+
+  try {
+    await Brij.open(selectedSlug, {
+      mode: selectedMode,
+      onSuccess(data) {
+        log.classList.remove('hidden');
+        output.textContent = JSON.stringify(data, null, 2);
+      },
+      onError(err) {
+        log.classList.remove('hidden');
+        output.textContent = `Error: ${err.message}`;
+      }
+    });
+  } catch (err) {
+    log.classList.remove('hidden');
+    output.textContent = `Error: ${err instanceof Error ? err.message : String(err)}`;
+  }
+});
+</script>

@@ -1,0 +1,61 @@
+---
+title: Installation
+description: Install brij.js via npm or load it from a CDN script tag.
+order: 2
+---
+
+# Installation
+
+## npm / yarn / pnpm
+
+```bash
+npm install brij
+```
+
+```bash
+yarn add brij
+```
+
+```bash
+pnpm add brij
+```
+
+Import as an ES module in your application:
+
+```js
+import { Brij } from 'brij'
+```
+
+Or use the factory if you need multiple isolated instances:
+
+```js
+import { createBrij } from 'brij'
+
+const brij = createBrij({ host: 'https://app.yourco.com', apiKey: 'pk_...' })
+```
+
+
+## CDN / UMD
+
+Add a script tag before your closing `</body>`:
+
+```html
+<script src="https://unpkg.com/brij/dist/brij.umd.cjs"></script>
+<script>
+  Brij.init({ host: 'https://app.yourco.com', apiKey: 'pk_...' })
+</script>
+```
+
+The UMD build exposes a global `Brij` object with the same API.
+
+
+## TypeScript
+
+brij.js ships with full TypeScript definitions. No `@types` package needed.
+
+```ts
+import { Brij, type BrijOpenOptions } from 'brij'
+
+const opts: BrijOpenOptions = { mode: 'panel' }
+await Brij.open('contact', opts)
+```

@@ -1,0 +1,116 @@
+---
+title: API Reference
+description: Full reference for Brij.init, Brij.open, Brij.close, Brij.destroy, and createBrij.
+order: 4
+---
+
+# API Reference
+
+
+## Brij.init(options)
+
+Initializes the singleton with your host and API key. Must be called before `open()`.
+
+```ts
+Brij.init({
+  host: 'https://app.yourco.com',
+  apiKey: 'pk_live_abc123'
+})
+```
+
+**Options**
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `host` | `string` | Yes | Base URL of your backend. Trailing slashes are stripped. |
+| `apiKey` | `string` | Yes | Passed as `X-Brij-API-Key` header on every request. |
+| `fetch` | `typeof fetch` | No | Custom fetch implementation. Useful for testing or non-browser environments. |
+
+`init()` is synchronous and makes no network calls. Calling it again replaces the current config.
+
+
+<h2 id="open">Brij.open(slug, options?)</h2>
+
+Fetches the schema for `slug` and renders the form. Returns a `Promise<void>` that resolves once the form is mounted (not after submission).
+
+```ts
+await Brij.open('contact', {
+  mode: 'panel',
+  onSuccess(data) { /* ... */ },
+  onError(err)    { /* ... */ },
+  onClose()       { /* ... */ }
+})
+```
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `slug` | `string` | Yes | Identifies the form on your host. Maps to `/brij/schema/:slug` and `/brij/submit/:slug`. |
+| `options` | `BrijOpenOptions` | No | Display and callback options (see below). |
+
+**BrijOpenOptions**
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `mode` | `'panel' or 'modal'` | `'panel'` | How the form is displayed. `panel` slides in from the right, `modal` centers on screen. |
+| `onSuccess` | `(data: unknown) => void` | - | Called after a successful submission with the response body. May return a Promise. |
+| `onError` | `(error: Error) => void` | - | Called when a network or validation error occurs. May return a Promise. |
+| `onClose` | `() => void` | - | Called when the user closes the form without submitting. May return a Promise. |
+
+Calling `open()` while a form is already open silently closes the current one first.
+
+**Throws** `BrijError` if `init()` has not been called, or if the schema request fails.
+
+
+<h2 id="close">Brij.close()</h2>
+
+Closes the currently open form and fires the `onClose` callback.
+
+```ts
+Brij.close()
+```
+
+Safe to call when no form is open - it is a no-op.
+
+
+<h2 id="destroy">Brij.destroy()</h2>
+
+Closes the form and removes all DOM nodes and injected styles created by brij.js.
+
+```ts
+Brij.destroy()
+```
+
+Use this for cleanup in single-page apps when unmounting the host component that owns the brij instance.
+
+
+<h2 id="createbrij">createBrij(options?)</h2>
+
+Factory that returns a new `BrijClient` instance. Use when you need multiple independent instances on the same page, or when you want a non-singleton lifecycle.
+
+```ts
+import { createBrij } from 'brij'
+
+const brij = createBrij({
+  host: 'https://app.yourco.com',
+  apiKey: 'pk_live_abc123'
+})
+
+await brij.open('contact')
+```
+
+The returned instance has the same `init`, `open`, `close`, and `destroy` methods as the singleton `Brij`.
+
+
+## Error codes
+
+`BrijError` extends `Error` with a `code` property.
+
+| Code | When it's thrown |
+|------|-----------------|
+| `BRIJ_NOT_INITIALIZED` | `open()` called before `init()`, or called outside a browser. |
+| `BRIJ_FETCH_FAILED` | Schema request returned a non-2xx status. |
+| `BRIJ_INVALID_SCHEMA` | Schema response is missing `steps` or steps array is empty. |
+| `BRIJ_SUBMIT_FAILED` | Submit request returned non-2xx, or response body has `success: false`. |
+| `BRIJ_NO_ACTIVE_SESSION` | Internal - no session when one was expected. |
